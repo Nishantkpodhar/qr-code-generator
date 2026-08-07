@@ -1,9 +1,9 @@
 /**
  * Site footer with brand, link columns, and attribution.
  */
-import { APP_NAME } from '../../constants/app.constants'
-import './Footer.css'
 import { FaQrcode, FaGithub, FaHeart } from 'react-icons/fa'
+import { SITE } from '../../constants/messages'
+import './Footer.css'
 
 const Footer = () => (
   <footer className="footer" role="contentinfo">
@@ -12,8 +12,8 @@ const Footer = () => (
         <span className="footer__logo" aria-hidden="true">
           <FaQrcode />
         </span>
-        <span className="footer__name">{APP_NAME}</span>
-        <p className="footer__tagline">Create beautiful QR codes in seconds. Free forever, no sign-up required.</p>
+        <span className="footer__name">{SITE.name}</span>
+        <p className="footer__tagline">{SITE.hero.subtitle}</p>
       </div>
 
       <div className="footer__links" aria-label="Footer navigation">
@@ -34,7 +34,7 @@ const Footer = () => (
     </div>
     <div className="footer__bottom">
       <p>
-        © {new Date().getFullYear()} {APP_NAME} — Crafted with <FaHeart className="footer__heart" aria-label="love" /> by Nishant Kumar
+        © {new Date().getFullYear()} {SITE.name} — {SITE.footer.madeWith} <FaHeart className="footer__heart" aria-label="love" /> {SITE.footer.by}
       </p>
     </div>
   </footer>

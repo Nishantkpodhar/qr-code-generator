@@ -1,45 +1,40 @@
 {
   "name": "qr-code-generator",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "A modern, premium QR Code Generator built with React 19, Vite, and pure CSS glassmorphism design. Supports URLs, text, email, phone, WhatsApp, SMS, WiFi, and location.",
-  "keywords": [
-    "qr",
-    "qr-code",
-    "generator",
-    "react",
-    "vite",
-    "glassmorphism",
-    "pwa"
-  ],
-  "author": "Nishant Kumar",
-  "license": "MIT",
+  "description": "QRify — Microfrontend QR Code Generator with Redux + JSON content",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "concurrently -n host,generator,preview,history -c cyan,green,magenta,yellow \"vite\" \"vite --config vite.config.generator.js\" \"vite --config vite.config.preview.js\" \"vite --config vite.config.history.js\"",
+    "build": "npm run build:host && npm run build:generator && npm run build:preview && npm run build:history",
+    "build:host": "vite build",
+    "build:generator": "vite build --config vite.config.generator.js",
+    "build:preview": "vite build --config vite.config.preview.js",
+    "build:history": "vite build --config vite.config.history.js",
     "preview": "vite preview",
     "lint": "eslint ."
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.5.0",
     "axios": "^1.7.9",
     "html-to-image": "^1.11.13",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^5.4.0",
-    "react-qr-code": "^2.0.15"
+    "react-qr-code": "^2.0.15",
+    "react-redux": "^9.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
-    "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2",
+    "@originjs/vite-plugin-federation": "^1.4.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
     "eslint": "^9.17.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "vite": "^6.0.3"
+    "vite": "^6.0.7"
   }
 }

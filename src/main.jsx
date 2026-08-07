@@ -1,13 +1,16 @@
-/**
- * Application entry point.
- */
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App'
+import { Provider } from 'react-redux'
+import { Toaster } from 'react-hot-toast'
+import App from './App.jsx'
+import { store } from './redux/store/index.js'
 import './styles/globals.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Provider store={store}>
+      <App />
+      <Toaster position="top-right" toastOptions={{ style: { borderRadius: 12 } }} />
+    </Provider>
   </StrictMode>,
 )

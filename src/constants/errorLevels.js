@@ -1,12 +1,7 @@
-/**
- * QR code error correction levels.
- * Higher levels allow more damage before the QR becomes unscannable,
- * but reduce data capacity.
- */
+/** Error correction levels loaded from content/app.json. */
+import appData from '../content/app.json'
 
-export const ERROR_LEVELS = [
-  { value: 'L', label: 'Low', percent: '7%', description: 'Best for simple data — smallest QR' },
-  { value: 'M', label: 'Medium', percent: '15%', description: 'Recommended default — good balance' },
-  { value: 'Q', label: 'Quartile', percent: '25%', description: 'High recovery — great for logos' },
-  { value: 'H', label: 'High', percent: '30%', description: 'Maximum durability — largest QR' },
+export const ERROR_LEVELS = appData.errorLevels ?? [
+  { value: 'L', label: 'Low', percent: '7%', description: '~7% damage recovery' },
+  { value: 'M', label: 'Medium', percent: '15%', description: '~15% damage recovery' },
 ]

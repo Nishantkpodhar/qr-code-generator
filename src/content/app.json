@@ -1,0 +1,97 @@
+{
+  "site": {
+    "name": "QRify",
+    "tagline": "QR Code Generator",
+    "nav": {
+      "cta": "Generate"
+    },
+    "hero": {
+      "badge": "✨ No sign-up · Free forever",
+      "title1": "Create beautiful",
+      "title2": " QR codes",
+      "subtitle": "URLs, text, email, WhatsApp, Wi-Fi and more. Custom colors, logos & error correction — download in PNG, SVG or JPEG.",
+      "ctaPrimary": "Start Generating",
+      "ctaSecondary": "How it works"
+    },
+    "featuresTitle": "Everything you need",
+    "featuresSubtitle": "Powerful, privacy-friendly QR tools with a premium experience.",
+    "features": [
+      { "icon": "qrcode", "title": "9 QR Types", "description": "URL, text, email, phone, WhatsApp, SMS, Wi-Fi, location and dynamic details." },
+      { "icon": "palette", "title": "Full Customization", "description": "Colors, size, error correction, margin and a center logo." },
+      { "icon": "download", "title": "Multi-Format Export", "description": "Download PNG, SVG or JPEG in high resolution." },
+      { "icon": "bolt", "title": "Live Preview", "description": "See your QR as you type, debounced and instant." },
+      { "icon": "moon", "title": "Light & Dark", "description": "Polished glassmorphism themes, remembered in localStorage." },
+      { "icon": "clock", "title": "History & Favorites", "description": "Re-open, copy or favorite every QR you create." }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      { "num": "1", "title": "Choose a type", "description": "Pick from URL, text, email, WhatsApp, Wi-Fi and more." },
+      { "num": "2", "title": "Customize", "description": "Adjust colors, size, error correction, margin, or add a logo." },
+      { "num": "3", "title": "Download & share", "description": "Export as PNG, SVG or JPEG, copy, print or share instantly." }
+    ],
+    "footer": {
+      "madeWith": "Made with",
+      "by": "by Nishant Kumar",
+      "rights": "All rights reserved."
+    }
+  },
+  "qrTypes": [
+    { "id": "url", "label": "Website URL", "icon": "🌐", "placeholder": "https://example.com", "hint": "Link to any website or landing page", "fields": [{ "key": "url", "label": "Website URL", "type": "url", "placeholder": "https://example.com", "required": true }] },
+    { "id": "text", "label": "Plain Text", "icon": "📝", "placeholder": "Type your text here…", "hint": "Share any text, note or message", "fields": [{ "key": "text", "label": "Text content", "type": "text", "placeholder": "Type any text…", "required": true, "multiline": true }] },
+    { "id": "email", "label": "Email", "icon": "✉️", "placeholder": "name@example.com", "hint": "Open a pre-filled email draft", "fields": [{ "key": "email", "label": "Email address", "type": "email", "placeholder": "name@example.com", "required": true }, { "key": "subject", "label": "Subject (optional)", "type": "text", "placeholder": "Email subject", "required": false }, { "key": "body", "label": "Body (optional)", "type": "text", "placeholder": "Email message…", "required": false }] },
+    { "id": "phone", "label": "Phone", "icon": "📞", "placeholder": "+91 98765 43210", "hint": "Scan to call a phone number", "fields": [{ "key": "phone", "label": "Phone number", "type": "tel", "placeholder": "+91 98765 43210", "required": true }] },
+    { "id": "whatsapp", "label": "WhatsApp", "icon": "💬", "placeholder": "+91 98765 43210", "hint": "Start a WhatsApp chat instantly", "fields": [{ "key": "phone", "label": "WhatsApp number", "type": "tel", "placeholder": "+91 98765 43210", "required": true }, { "key": "message", "label": "Pre-filled message (optional)", "type": "text", "placeholder": "Hi! I scanned your QR code 👋", "required": false }] },
+    { "id": "sms", "label": "SMS", "icon": "📱", "placeholder": "+91 98765 43210", "hint": "Send a pre-written text message", "fields": [{ "key": "phone", "label": "Phone number", "type": "tel", "placeholder": "+91 98765 43210", "required": true }, { "key": "message", "label": "Message (optional)", "type": "text", "placeholder": "Your message…", "required": false }] },
+    { "id": "wifi", "label": "WiFi", "icon": "📶", "placeholder": "Network name", "hint": "Share WiFi credentials securely", "fields": [{ "key": "ssid", "label": "Network name (SSID)", "type": "text", "placeholder": "MyWiFi", "required": true }, { "key": "password", "label": "Password", "type": "password", "placeholder": "••••••••", "required": true }, { "key": "encryption", "label": "Encryption", "type": "select", "required": true, "options": ["WPA", "WEP", "nopass"] }, { "key": "hidden", "label": "Hidden network", "type": "checkbox", "required": false }] },
+    { "id": "location", "label": "Location", "icon": "📍", "placeholder": "28.6139, 77.2090", "hint": "Open a map at coordinates", "fields": [{ "key": "lat", "label": "Latitude", "type": "number", "placeholder": "28.6139", "required": true, "step": "any" }, { "key": "lng", "label": "Longitude", "type": "number", "placeholder": "77.2090", "required": true, "step": "any" }, { "key": "label", "label": "Label (optional)", "type": "text", "placeholder": "Connaught Place, Delhi", "required": false }] },
+    { "id": "details", "label": "Details", "icon": "📇", "placeholder": "Name, URL, Address…", "hint": "Create dynamic labeled fields — name, URL, address and more", "dynamic": true, "fields": [{ "key": "details", "label": "Detail fields", "type": "dynamic", "required": true }] }
+  ],
+  "messages": {
+    "required": "{field} is required",
+    "detailsEmpty": "Add at least one field (e.g. Name, URL, Address)",
+    "invalidUrl": "Please enter a valid URL",
+    "invalidEmail": "Please enter a valid email address",
+    "invalidPhone": "Please enter a valid phone number",
+    "invalidLat": "Latitude must be between -90 and 90",
+    "invalidLng": "Longitude must be between -180 and 180",
+    "noQr": "Configure your QR code to see a live preview",
+    "generated": "QR code generated successfully",
+    "copiedPayload": "Link copied to clipboard",
+    "copiedImage": "QR image copied",
+    "pngSaved": "PNG downloaded",
+    "svgSaved": "SVG downloaded",
+    "jpegSaved": "JPEG downloaded",
+    "printed": "Sent to print",
+    "shared": "Shared",
+    "favorited": "Added to favorites",
+    "unfavorited": "Removed from favorites",
+    "cleared": "History cleared",
+    "historyEmpty": "No QR codes yet",
+    "favoritesEmpty": "No favorites yet",
+    "logoTooBig": "Logo image is too large (max 1 MB)",
+    "fullscreen": "Fullscreen preview",
+    "copyPayload": "Copy link",
+    "copyImage": "Copy QR",
+    "downloadPng": "Download PNG",
+    "downloadSvg": "Download SVG",
+    "downloadJpeg": "Download JPEG",
+    "print": "Print",
+    "share": "Share",
+    "reset": "Reset",
+    "generate": "Generate QR Code",
+    "addField": "Add field",
+    "removeField": "Remove",
+    "keyPlaceholder": "Field name",
+    "valuePlaceholder": "Field value",
+    "historyTitle": "Recent",
+    "favoritesTitle": "Favorites",
+    "logoUpload": "Upload logo (max 1 MB)",
+    "clearHistory": "Clear history"
+  },
+  "errorLevels": [
+    { "value": "L", "label": "Low", "percent": "7%", "description": "~7% damage recovery" },
+    { "value": "M", "label": "Medium", "percent": "15%", "description": "~15% damage recovery (recommended)" },
+    { "value": "Q", "label": "Quartile", "percent": "25%", "description": "~25% damage recovery" },
+    { "value": "H", "label": "High", "percent": "30%", "description": "~30% damage recovery" }
+  ]
+}
