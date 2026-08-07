@@ -1,26 +1,21 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import federation from '@originjs/vite-plugin-federation'
 
-// https://vite.dev/config/
+/** Host shell — consumes generator, preview, history remotes. */
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    rollupOptions: {
-      output: {
-        // Manual chunk splitting for better performance & caching
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'qr-core': ['react-qr-code', 'html-to-image'],
-          'ui': ['react-icons', 'react-hot-toast'],
-          'http': ['axios'],
-        },
+  plugins: [
+    react(),
+    federation({
+      name: 'host',
+      remotes: {
+        generator: 'generator@http://localhost:5001/assets/remoteEntry.js',
+        preview: 'preview@http://localhost:5002/assets/remoteEntry.js',
+        history: 'history@http://localhost:5003/assets/remoteEntry.js',
       },
-    },
-    // Chunk size warning threshold (QR libs are naturally larger)
-    chunkSizeWarningLimit: 700,
-  },
-  server: {
-    port: 5173,
-    open: true,
-  },
+      shared: ['react', 'react-dom', 'react-redux', '@reduxjs/toolkit'],
+    }),
+  ],
+  server: { port: 5000, strictPort: true },
+  build: { target: 'esnext', modulePreload: false },
 })

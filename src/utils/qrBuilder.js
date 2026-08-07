@@ -1,8 +1,10 @@
 /**
  * Builds the QR payload string from raw form values,
  * applying type-specific validation.
+ * Message copy is loaded from content/app.json.
  */
 import { getQrTypeById } from '../constants/qrTypes'
+import { MSG } from '../constants/messages'
 import { isValidUrl, isValidEmail, isValidPhone, isValidCoordinate, isNotEmpty } from './validators'
 
 /** Maps a field type to its validator. */
@@ -27,7 +29,7 @@ export const validateQrFields = (typeId, values) => {
     const rows = Array.isArray(values.details) ? values.details : []
     const filled = rows.filter((r) => r && (String(r.key ?? '').trim() || String(r.value ?? '').trim()))
     if (filled.length === 0) {
-      errors.details = 'Add at least one field (e.g. Name, URL, Address)'
+      errors.details = MSG.detailsEmpty
     }
     return { valid: Object.keys(errors).length === 0, errors }
   }
@@ -46,7 +48,7 @@ export const validateQrFields = (typeId, values) => {
 
     // Required check
     if (field.required && !value.trim()) {
-      errors[field.key] = `${field.label} is required`
+      errors[field.key] = MSG.required.replace('{field}', field.label)
       return
     }
 

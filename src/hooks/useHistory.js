@@ -1,72 +1,35 @@
 /**
- * QR generation history hook.
- * Manages a capped list of recent QR codes and a favorites list,
- * both persisted to localStorage.
+ * Redux-backed history/favorites hook.
+ * Keeps the v1 API surface so consuming components stay unchanged.
  */
-import { useCallback } from 'react'
-import { STORAGE_KEYS } from '../constants/app.constants'
-import { useLocalStorage } from './useLocalStorage'
-
-const MAX_HISTORY = 20
+import { useCallback, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { addToHistory, removeFromHistory, clearHistory, toggleFavorite } from '../redux/historySlice'
 
 export function useHistory() {
-  const [history, setHistory] = useLocalStorage(STORAGE_KEYS.HISTORY, [])
-  const [favorites, setFavorites] = useLocalStorage(STORAGE_KEYS.FAVORITES, [])
+  const dispatch = useDispatch()
+  const { items, favorites } = useSelector((s) => s.history)
 
-  /**
-   * Add an entry to the front of history (deduplicated by payload).
-   */
-  const addToHistory = useCallback(
-    (entry) => {
-      const { payload, ...rest } = entry
-      setHistory((prev) => {
-        const filtered = prev.filter((item) => item.payload !== payload)
-        return [{ payload, ...rest }, ...filtered].slice(0, MAX_HISTORY)
-      })
-    },
-    [setHistory],
-  )
+  const addEntry = useCallback((entry) => dispatch(addToHistory(entry)), [dispatch])
+  const removeEntry = useCallback((payload) => dispatch(removeFromHistory(payload)), [dispatch])
+  const clearAll = useCallback(() => dispatch(clearHistory()), [dispatch])
+  const toggleFav = useCallback((entry) => dispatch(toggleFavorite(entry)), [dispatch])
 
-  /** Remove an entry from history. */
-  const removeFromHistory = useCallback(
-    (payload) => {
-      setHistory((prev) => prev.filter((item) => item.payload !== payload))
-    },
-    [setHistory],
-  )
-
-  /** Clear all history. */
-  const clearHistory = useCallback(() => {
-    setHistory([])
-  }, [setHistory])
-
-  /** Toggle a payload in the favorites list. */
-  const toggleFavorite = useCallback(
-    (entry) => {
-      setFavorites((prev) => {
-        const exists = prev.some((item) => item.payload === entry.payload)
-        if (exists) {
-          return prev.filter((item) => item.payload !== entry.payload)
-        }
-        return [{ ...entry, favoritedAt: Date.now() }, ...prev].slice(0, MAX_HISTORY)
-      })
-    },
-    [setFavorites],
-  )
-
-  /** Check if a payload is favorited. */
   const isFavorite = useCallback(
-    (payload) => favorites.some((item) => item.payload === payload),
+    (payload) => favorites.some((f) => f.payload === payload),
     [favorites],
   )
 
-  return {
-    history,
-    favorites,
-    addToHistory,
-    removeFromHistory,
-    clearHistory,
-    toggleFavorite,
-    isFavorite,
-  }
+  return useMemo(
+    () => ({
+      history: items,
+      favorites,
+      addToHistory: addEntry,
+      removeFromHistory: removeEntry,
+      clearHistory: clearAll,
+      toggleFavorite: toggleFav,
+      isFavorite,
+    }),
+    [items, favorites, addEntry, removeEntry, clearAll, toggleFav, isFavorite],
+  )
 }
